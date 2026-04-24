@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coin Carriere | Simplifiez votre recrutement</title>
+  <meta name="description" content="Coin Carriere aide les équipes RH et les entreprises à recruter plus vite grâce au matching intelligent, au filtrage IA et à un tableau de bord moderne." />
+  <meta name="theme-color" content="#0b2f5b" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4f8fc;
+      --bg-alt: #eef4fa;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-strong: #ffffff;
+      --border: rgba(11, 47, 91, 0.10);
+      --text: #10233d;
+      --muted: #5d7289;
+      --primary: #0b2f5b;
+      --primary-2: #104f8a;
+      --teal: #13a7a0;
+      --teal-2: #31c7be;
+      --shadow: 0 20px 60px rgba(11, 47, 91, 0.10);
+      --shadow-soft: 0 14px 40px rgba(11, 47, 91, 0.08);
+      --radius-xl: 30px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --container: 1180px;
+      --font-ar: 'Tajawal', sans-serif;
+      --font-fr: 'Inter', sans-serif;
+      --font-ui: 'Inter', 'Tajawal', sans-serif;
+      --transition: 220ms ease;
+      --transition-slow: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background:
+        radial-gradient(circle at top left, rgba(19, 167, 160, 0.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(16, 79, 138, 0.12), transparent 34%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: transparent;
+      overflow-x: hidden;
+      line-height: 1.65;
+      transition: opacity var(--transition-slow), background-color var(--transition-slow);
+      font-family: var(--font-ar);
+    }
+
+    body.is-switching {
+      opacity: 0.45;
+    }
+
+    body.lang-fr {
+      font-family: var(--font-fr);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 92px 0;
+      position: relative;
+    }
+
+    .section.alt {
+      background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(238,244,250,0.92));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(19, 167, 160, 0.10);
+      color: var(--teal);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 6px rgba(19, 167, 160, 0.14);
+    }
+
+    .section-title {
+      margin: 18px 0 14px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.12;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+    }
+
+    .section-subtitle {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 22px;
+      font-weight: 700;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), color var(--transition), border-color var(--transition);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+      color: white;
+      box-shadow: 0 16px 30px rgba(11, 47, 91, 0.18);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 20px 36px rgba(11, 47, 91, 0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--primary);
+      border: 1px solid rgba(11, 47, 91, 0.10);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(19, 167, 160, 0.28);
+      box-shadow: 0 12px 26px rgba(11, 47, 91, 0.08);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(16, 79, 138, 0.08);
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .lang-switcher {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      left: auto;
+      inset-inline-end: auto;
+      direction: ltr;
+      z-index: 50;
+      display: inline-flex;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(11, 47, 91, 0.10);
+      box-shadow: 0 14px 28px rgba(11, 47, 91, 0.08);
+      backdrop-filter: blur(16px);
+    }
+
+    .lang-switcher button {
+      min-width: 52px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .lang-switcher button:hover {
+      transform: translateY(-1px);
+    }
+
+    .lang-switcher button.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+    }
+
+    header {
+      position: relative;
+      padding: 28px 0 0;
+      z-index: 2;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(11,47,91,0.06), rgba(19,167,160,0.12));
+      border: 1px solid rgba(11,47,91,0.08);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(11, 47, 91, 0.08);
+      flex: 0 0 auto;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--primary);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 56px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding: 24px 0;
+    }
+
+    .hero-title {
+      margin: 18px 0 16px;
+      font-size: clamp(2.45rem, 5vw, 4.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.05em;
+      color: var(--primary);
+    }
+
+    .hero-title .accent {
+      color: var(--teal);
+      background: linear-gradient(135deg, var(--teal) 0%, var(--primary-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 640px;
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .mockup {
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(247,251,255,0.82));
+      border-radius: 34px;
+      border: 1px solid rgba(11, 47, 91, 0.10);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .mockup-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(11, 47, 91, 0.08);
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .mockup-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(11, 47, 91, 0.12);
+    }
+
+    .mockup-topbar strong {
+      color: var(--primary);
+    }
+
+    .dashboard {
+      display: grid;
+      gap: 16px;
+    }
+
+    .dashboard-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, #ffffff, #f7fbff);
+      border: 1px solid rgba(11,47,91,0.08);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 14px 28px rgba(11,47,91,0.05);
+    }
+
+    .panel h4 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .mini-bars {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .mini-bar {
+      display: grid;
+      grid-template-columns: 80px 1fr 44px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(11, 47, 91, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--teal), var(--primary-2));
+    }
+
+    .candidate-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .candidate {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(16, 79, 138, 0.05);
+      border: 1px solid rgba(16, 79, 138, 0.08);
+      border-radius: 18px;
+    }
+
+    .candidate strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .candidate span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .score {
+      min-width: 66px;
+      text-align: center;
+      font-weight: 800;
+      color: white;
+      background: linear-gradient(135deg, var(--teal), var(--primary-2));
+      padding: 8px 10px;
+      border-radius: 14px;
+    }
+
+    .section-head {
+      max-width: 820px;
+      margin: 0 auto 34px;
+    }
+
+    .problem-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .problem-card, .feature-card, .step-card, .proof-card, .testimonial-card, .footer-card {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .problem-card {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .icon-bubble {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(11,47,91,0.10), rgba(19,167,160,0.16));
+      color: var(--primary);
+      border: 1px solid rgba(11,47,91,0.08);
+      flex: 0 0 auto;
+    }
+
+    .icon-bubble svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .problem-card h3,
+    .feature-card h3,
+    .step-card h3,
+    .testimonial-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .problem-card p,
+    .feature-card p,
+    .step-card p,
+    .testimonial-card p,
+    .proof-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .solution-wrap {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .solution-visual {
+      min-height: 100%;
+      padding: 26px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at top left, rgba(19, 167, 160, 0.20), transparent 28%),
+        linear-gradient(135deg, #081e38 0%, #0b2f5b 55%, #104f8a 100%);
+      color: white;
+      box-shadow: 0 26px 60px rgba(11, 47, 91, 0.18);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .solution-visual::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -40px;
+      bottom: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(49, 199, 190, 0.16);
+      filter: blur(4px);
+    }
+
+    .solution-visual .tag {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.88);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    .solution-visual h3 {
+      margin: 0 0 14px;
+      font-size: 1.8rem;
+      color: white;
+    }
+
+    .solution-visual p {
+      color: rgba(255,255,255,0.80);
+      margin-bottom: 20px;
+    }
+
+    .benefit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .benefit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: white;
+      padding: 14px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .benefit-list li::before {
+      content: "✓";
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 50%;
+      background: rgba(49, 199, 190, 0.18);
+      color: #bff7f3;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+      font-weight: 800;
+    }
+
+    .solution-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .feature-card .content {
+      display: grid;
+      gap: 6px;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 26px rgba(11, 47, 91, 0.18);
+    }
+
+    .proof-grid {
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .testimonial-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .testimonial-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .quote-mark {
+      font-size: 3rem;
+      line-height: 1;
+      color: rgba(19, 167, 160, 0.24);
+      margin-bottom: -12px;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(11,47,91,0.08), rgba(19,167,160,0.20));
+      border: 1px solid rgba(11,47,91,0.10);
+    }
+
+    .person strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .person span {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .logos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .logo-box {
+      min-height: 90px;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.03em;
+    }
+
+    .logo-box span {
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 6px;
+      letter-spacing: 0;
+    }
+
+    .cta-band {
+      padding: 90px 0;
+    }
+
+    .cta-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at top left, rgba(49, 199, 190, 0.18), transparent 28%),
+        linear-gradient(135deg, #081e38 0%, #0b2f5b 52%, #104f8a 100%);
+      color: white;
+      box-shadow: 0 26px 70px rgba(11, 47, 91, 0.20);
+      display: grid;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .cta-panel .eyebrow {
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .cta-panel .eyebrow::before {
+      background: #8df4ee;
+      box-shadow: 0 0 0 6px rgba(141, 244, 238, 0.12);
+    }
+
+    .cta-panel h2 {
+      margin: 0;
+      color: white;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+    }
+
+    .cta-panel p {
+      color: rgba(255,255,255,0.82);
+      max-width: 760px;
+      margin: 0;
+    }
+
+    .footer {
+      padding: 26px 0 42px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.7fr 0.7fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .footer-card {
+      padding: 22px;
+    }
+
+    .footer-card h4 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(11,47,91,0.06);
+      border: 1px solid rgba(11,47,91,0.08);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+    }
+
+    .copyright {
+      margin-top: 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [dir="rtl"] .nav,
+    [dir="rtl"] .hero-copy,
+    [dir="rtl"] .section,
+    [dir="rtl"] .footer-card,
+    [dir="rtl"] .problem-card,
+    [dir="rtl"] .feature-card,
+    [dir="rtl"] .step-card,
+    [dir="rtl"] .testimonial-card,
+    [dir="rtl"] .proof-card {
+      text-align: right;
+    }
+
+    [dir="ltr"] .nav,
+    [dir="ltr"] .hero-copy,
+    [dir="ltr"] .section,
+    [dir="ltr"] .footer-card,
+    [dir="ltr"] .problem-card,
+    [dir="ltr"] .feature-card,
+    [dir="ltr"] .step-card,
+    [dir="ltr"] .testimonial-card,
+    [dir="ltr"] .proof-card {
+      text-align: left;
+    }
+
+    [dir="ltr"] .topbar,
+    [dir="ltr"] .hero-grid,
+    [dir="ltr"] .solution-wrap,
+    [dir="ltr"] .proof-grid,
+    [dir="ltr"] .footer-grid {
+      direction: ltr;
+    }
+
+    [dir="rtl"] .topbar,
+    [dir="rtl"] .hero-grid,
+    [dir="rtl"] .solution-wrap,
+    [dir="rtl"] .proof-grid,
+    [dir="rtl"] .footer-grid {
+      direction: rtl;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .solution-wrap,
+      .proof-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .problem-grid,
+      .feature-grid,
+      .step-grid,
+      .testimonial-wrap,
+      .logos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        padding-top: 26px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 12vw, 3.5rem);
+      }
+
+      .problem-grid,
+      .feature-grid,
+      .step-grid,
+      .testimonial-wrap,
+      .logos,
+      .dashboard-row {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 64px;
+        height: 64px;
+      }
+
+      .cta-panel {
+        padding: 24px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .btn-row {
+        width: 100%;
+      }
+
+      .btn-row .btn {
+        width: auto;
+        flex: 1 1 170px;
+      }
+
+      .lang-switcher {
+        top: 12px;
+        right: 12px;
+        left: auto;
+        inset-inline-end: auto;
+      }
+    }
+  </style>
+</head>
+<body class="lang-ar">
+  <div class="lang-switcher" aria-label="Language switcher">
+    <button type="button" class="active" data-lang="ar">AR</button>
+    <button type="button" data-lang="fr">FR</button>
+  </div>
+
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="CHARTE GRAPHIQUE SALON D'EMPLOI/CHARTE GRAPHIQUE DE L’EVENEMENT/Logo Coin Carriere/Logo Officiel.png" alt="Coin Carriere logo" />
+        </div>
+        <div class="brand-text">
+          <strong data-key="brandTitle">Coin Carriere</strong>
+          <span data-key="brandSubtitle">Plateforme de recrutement B2B</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#problem" data-key="nav.problem">Le problème</a>
+        <a href="#solution" data-key="nav.solution">La solution</a>
+        <a href="#features" data-key="nav.features">Fonctionnalités</a>
+        <a href="#proof" data-key="nav.proof">Témoignages</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow" data-key="hero.badge">Conçu pour les équipes RH et les entreprises</span>
+          <h1 class="hero-title" data-key="hero.title">سهّل عملية التوظيف ديالك</h1>
+          <p class="hero-subtitle" data-key="hero.subtitle">Coin Carriere vous aide à publier plus vite, filtrer mieux et recruter les bons profils sans perdre du temps sur les candidatures non pertinentes.</p>
+          <div class="btn-row">
+            <a href="#cta" class="btn btn-primary" data-key="hero.primaryCta">ابدأ الآن</a>
+            <a href="#solution" class="btn btn-secondary" data-key="hero.secondaryCta">Réserver une démo</a>
+          </div>
+          <div class="hero-stats">
+            <span class="chip" data-key="hero.stat1">Matching intelligent</span>
+            <span class="chip" data-key="hero.stat2">Filtrage IA</span>
+            <span class="chip" data-key="hero.stat3">Recrutement plus rapide</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="mockup">
+            <div class="mockup-topbar">
+              <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <strong data-key="hero.mockupTitle">Coin Carriere Dashboard</strong>
+              <span class="chip" style="background: rgba(19,167,160,0.10); color: var(--teal);" data-key="hero.mockupPill">Live</span>
+            </div>
+
+            <div class="dashboard">
+              <div class="dashboard-row">
+                <div class="panel">
+                  <h4 data-key="hero.panel1Title">Candidats qualifiés aujourd’hui</h4>
+                  <p data-key="hero.panel1Text">Analyse instantanée des profils les plus compatibles avec votre poste.</p>
+                  <div class="mini-bars">
+                    <div class="mini-bar"><span>CV</span><div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div><strong>92%</strong></div>
+                    <div class="mini-bar"><span>Comp.</span><div class="bar-track"><div class="bar-fill" style="width: 81%"></div></div><strong>81%</strong></div>
+                    <div class="mini-bar"><span>Exp.</span><div class="bar-track"><div class="bar-fill" style="width: 74%"></div></div><strong>74%</strong></div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <h4 data-key="hero.panel2Title">Réponse rapide</h4>
+                  <p data-key="hero.panel2Text">Temps moyen avant shortlist: 2 heures.</p>
+                  <div class="candidate-stack" style="margin-top: 16px;">
+                    <div class="candidate">
+                      <div>
+                        <strong data-key="hero.candidate1">Sarah B.</strong>
+                        <span data-key="hero.candidate1Role">Talent Acquisition</span>
+                      </div>
+                      <div class="score">96%</div>
+                    </div>
+                    <div class="candidate">
+                      <div>
+                        <strong data-key="hero.candidate2">Youssef M.</strong>
+                        <span data-key="hero.candidate2Role">HR Operations</span>
+                      </div>
+                      <div class="score">91%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h4 data-key="hero.panel3Title">Tableau de bord analytique</h4>
+                <p data-key="hero.panel3Text">Suivez les candidatures, les taux de conversion et les performances par poste en un seul endroit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem" class="section alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" data-key="problem.badge">Les pain points RH</span>
+          <h2 class="section-title" data-key="problem.title">Le recrutement peut vite devenir lent et coûteux</h2>
+          <p class="section-subtitle" data-key="problem.subtitle">Entre les candidatures non pertinentes, les allers-retours manuels et le manque de visibilité, les équipes RH perdent un temps précieux.</p>
+        </div>
+
+        <div class="grid problem-grid">
+          <article class="problem-card reveal">
+            <div class="icon-bubble" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 18c2.2-3.2 4.3-4.9 6-4.9s3.8 1.7 6 4.9"></path><circle cx="10" cy="9" r="3"></circle><path d="M16 10h4"></path><path d="M18 8v4"></path></svg>
+            </div>
+            <h3 data-key="problem.card1Title">عدد كبير من الطلبات غير المناسبة</h3>
+            <p data-key="problem.card1Text">Recevez des candidatures qui ne correspondent pas au poste, puis passez des heures à trier manuellement.</p>
+          </article>
+
+          <article class="problem-card reveal">
+            <div class="icon-bubble" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2v7"></path><path d="M9 5l3-3 3 3"></path><rect x="4" y="9" width="16" height="11" rx="3"></rect><path d="M8 13h8"></path></svg>
+            </div>
+            <h3 data-key="problem.card2Title">عملية توظيف تستغرق وقت طويل</h3>
+            <p data-key="problem.card2Text">Une chaîne de validation trop longue ralentit la prise de décision et laisse filer les meilleurs talents.</p>
+          </article>
+
+          <article class="problem-card reveal">
+            <div class="icon-bubble" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 20s7-4 7-10a7 7 0 1 0-14 0c0 6 7 10 7 10z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+            </div>
+            <h3 data-key="problem.card3Title">صعوبة إيجاد مرشحين مؤهلين</h3>
+            <p data-key="problem.card3Text">Sans filtrage intelligent, il devient difficile d’identifier rapidement les bons profils au bon moment.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="solution" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" data-key="solution.badge">La solution</span>
+          <h2 class="section-title" data-key="solution.title">Coin Carriere centralise tout ce dont vous avez besoin pour recruter plus vite</h2>
+          <p class="section-subtitle" data-key="solution.subtitle">Une expérience SaaS claire, élégante et performante pour publier, filtrer, comparer et engager les bons candidats en quelques clics.</p>
+        </div>
+
+        <div class="solution-wrap">
+          <div class="solution-visual reveal">
+            <span class="tag" data-key="solution.tag">Smart recruitment workflow</span>
+            <h3 data-key="solution.visualTitle">Un seul tableau de bord, une vue complète du pipeline</h3>
+            <p data-key="solution.visualText">Visualisez vos postes ouverts, le score de matching, le temps de réponse et les prochaines actions à effectuer dans une interface fluide.</p>
+            <ul class="benefit-list">
+              <li data-key="solution.visualBullet1">Matching intelligent des candidats avec vos exigences réelles</li>
+              <li data-key="solution.visualBullet2">Filtrage IA pour éliminer automatiquement les profils hors cible</li>
+              <li data-key="solution.visualBullet3">Publication rapide des offres sur une interface simple et moderne</li>
+              <li data-key="solution.visualBullet4">Analytics de recrutement pour suivre les performances en temps réel</li>
+            </ul>
+          </div>
+
+          <div class="grid solution-grid">
+            <article class="feature-card reveal">
+              <div class="icon-bubble" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 6H4"></path><path d="M20 12H9"></path><path d="M20 18H4"></path><circle cx="7" cy="6" r="2"></circle><circle cx="14" cy="12" r="2"></circle><circle cx="10" cy="18" r="2"></circle></svg>
+              </div>
+              <div class="content">
+                <h3 data-key="solution.card1Title">Smart candidate matching</h3>
+                <p data-key="solution.card1Text">Trouvez les profils les plus compatibles grâce à une logique de correspondance claire et rapide.</p>
+              </div>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="icon-bubble" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 5h18"></path><path d="M6 5v14l6-4 6 4V5"></path><path d="M9 11h6"></path></svg>
+              </div>
+              <div class="content">
+                <h3 data-key="solution.card2Title">AI-powered filtering</h3>
+                <p data-key="solution.card2Text">Réduisez immédiatement le bruit et gardez seulement les profils qui méritent votre attention.</p>
+              </div>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="icon-bubble" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M4 12h10"></path><path d="M4 17h7"></path><path d="M17 10l3 2-3 2"></path></svg>
+              </div>
+              <div class="content">
+                <h3 data-key="solution.card3Title">Easy job posting</h3>
+                <p data-key="solution.card3Text">Diffusez vos offres en quelques secondes avec une expérience épurée et intuitive.</p>
+              </div>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="icon-bubble" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 15v-4"></path><path d="M12 15V8"></path><path d="M16 15v-6"></path></svg>
+              </div>
+              <div class="content">
+                <h3 data-key="solution.card4Title">Dashboard analytics</h3>
+                <p data-key="solution.card4Text">Pilotez vos recrutements avec des indicateurs utiles pour chaque poste et chaque équipe.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" data-key="features.badge">Fonctionnalités clés</span>
+          <h2 class="section-title" data-key="features.title">Une plateforme pensée pour la rapidité, la clarté et la confiance</h2>
+          <p class="section-subtitle" data-key="features.subtitle">Des modules essentiels pour garder une structure simple tout en offrant une valeur forte aux équipes RH et aux entreprises.</p>
+        </div>
+
+        <div class="grid feature-grid">
+          <article class="feature-card reveal">
+            <div class="icon-bubble" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12h16"></path><path d="M12 4v16"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </div>
+            <div class="content">
+              <h3 data-key="features.card1Title">Publication simplifiée</h3>
+              <p data-key="features.card1Text">Créez et publiez des offres d’emploi en quelques clics, sans complexité inutile.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-bubble" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M8 6v12"></path><path d="M16 6v12"></path><path d="M3 12h18"></path></svg>
+            </div>
+            <div class="content">
+              <h3 data-key="features.card2Title">Gestion claire des pipelines</h3>
+              <p data-key="features.card2Text">Organisez vos candidatures avec un suivi lisible du premier contact à l’embauche.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-bubble" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19h16"></path><path d="M6 17V9"></path><path d="M10 17V5"></path><path d="M14 17v-8"></path><path d="M18 17v-4"></path></svg>
+            </div>
+            <div class="content">
+              <h3 data-key="features.card3Title">Tableaux de bord utiles</h3>
+              <p data-key="features.card3Text">Voyez les candidatures, les sources et les performances du recrutement en un coup d’œil.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-bubble" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"></path><path d="M9 12l2 2 4-5"></path></svg>
+            </div>
+            <div class="content">
+              <h3 data-key="features.card4Title">Confiance et sécurité</h3>
+              <p data-key="features.card4Text">Une interface professionnelle pour inspirer confiance aux candidats et aux équipes internes.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-bubble" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 12c3-5 7-7 9-7s6 2 9 7c-3 5-7 7-9 7s-6-2-9-7z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+            </div>
+            <div class="content">
+              <h3 data-key="features.card5Title">Visibilité sur les bons candidats</h3>
+              <p data-key="features.card5Text">Identifiez rapidement les profils les plus proches du poste pour accélérer la décision.</p>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-bubble" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 18l6-6 4 4 6-8"></path><path d="M14 8h6v6"></path></svg>
+            </div>
+            <div class="content">
+              <h3 data-key="features.card6Title">Recrutement orienté résultats</h3>
+              <p data-key="features.card6Text">Réduisez le temps de recrutement tout en améliorant la qualité des embauches.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" data-key="how.badge">Comment ça marche</span>
+          <h2 class="section-title" data-key="how.title">Un process simple, pensé pour convertir plus vite</h2>
+          <p class="section-subtitle" data-key="how.subtitle">Trois étapes pour passer d’une offre publiée à un shortlist de candidats pertinents sans friction.</p>
+        </div>
+
+        <div class="grid step-grid">
+          <article class="step-card reveal">
+            <div class="step-number">1</div>
+            <h3 data-key="how.step1Title">Post a job</h3>
+            <p data-key="how.step1Text">Publiez votre offre avec les compétences recherchées, le niveau d’expérience et les critères prioritaires.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">2</div>
+            <h3 data-key="how.step2Title">Get matched candidates</h3>
+            <p data-key="how.step2Text">Recevez les profils les plus pertinents grâce au matching intelligent et au filtrage IA.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">3</div>
+            <h3 data-key="how.step3Title">Hire faster</h3>
+            <p data-key="how.step3Text">Passez du tri à la décision plus vite avec un pipeline clair et un dashboard exploitable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" class="section alt">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" data-key="proof.badge">Social proof</span>
+          <h2 class="section-title" data-key="proof.title">Des équipes RH nous choisissent pour recruter avec plus de sérénité</h2>
+          <p class="section-subtitle" data-key="proof.subtitle">Témoignages bilingues, logos de confiance et preuves sociales pour rassurer immédiatement vos visiteurs.</p>
+        </div>
+
+        <div class="grid proof-grid">
+          <div class="testimonial-wrap">
+            <article class="testimonial-card reveal">
+              <div class="quote-mark">“</div>
+              <h3 data-key="proof.testimonial1Title">Très simple à adopter</h3>
+              <p data-key="proof.testimonial1Text">Coin Carriere nous a aidés à réduire le bruit dans les candidatures et à gagner du temps dès la première semaine.</p>
+              <div class="person">
+                <div class="avatar" aria-hidden="true"></div>
+                <div>
+                  <strong data-key="proof.testimonial1Name">Nadia B.</strong>
+                  <span data-key="proof.testimonial1Role">Responsable RH, Groupe Atlas</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="testimonial-card reveal">
+              <div class="quote-mark">“</div>
+              <h3 data-key="proof.testimonial2Title">Une expérience vraiment propre</h3>
+              <p data-key="proof.testimonial2Text">Nos managers trouvent maintenant plus facilement les candidats adaptés et le suivi est bien plus lisible.</p>
+              <div class="person">
+                <div class="avatar" aria-hidden="true"></div>
+                <div>
+                  <strong data-key="proof.testimonial2Name">Yassine M.</strong>
+                  <span data-key="proof.testimonial2Role">Talent Acquisition Lead, NovaCorp</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="card" style="padding: 24px;">
+            <div class="center" style="margin-bottom: 18px;">
+              <span class="eyebrow" data-key="proof.logosBadge">Companies using Coin Carriere</span>
+            </div>
+            <div class="logos">
+              <div class="logo-box card">
+                COINWORK
+                <span>Tech</span>
+              </div>
+              <div class="logo-box card">
+                ATLAS GROUP
+                <span>Industrial</span>
+              </div>
+              <div class="logo-box card">
+                NEXA HR
+                <span>Services</span>
+              </div>
+              <div class="logo-box card">
+                FUTURA TEAM
+                <span>Consulting</span>
+              </div>
+            </div>
+            <div class="proof-card" style="margin-top: 16px;">
+              <p data-key="proof.copy">Des logos de référence placés ici en tant qu’espace réservé pour la version finale de la marque.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="cta-band">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <span class="eyebrow" data-key="cta.badge">Ready to convert</span>
+          <h2 data-key="cta.title">ابدأ التوظيف بطريقة أذكى اليوم</h2>
+          <p data-key="cta.subtitle">Activez une expérience de recrutement moderne et orientée performance pour attirer, filtrer et embaucher plus rapidement.</p>
+          <div class="btn-row">
+            <a href="#" class="btn btn-primary" data-key="cta.primary">Commencer</a>
+            <a href="#proof" class="btn btn-secondary" data-key="cta.secondary">Réserver une démo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-card reveal">
+        <div class="brand" style="margin-bottom: 14px;">
+          <div class="brand-mark" style="width: 60px; height: 60px;">
+            <img src="CHARTE GRAPHIQUE SALON D'EMPLOI/CHARTE GRAPHIQUE DE L’EVENEMENT/Logo Coin Carriere/Logo Officiel.png" alt="Coin Carriere logo" />
+          </div>
+          <div class="brand-text">
+            <strong data-key="brandTitle">Coin Carriere</strong>
+            <span data-key="footer.tagline">Bilingual recruitment platform</span>
+          </div>
+        </div>
+        <p class="muted" data-key="footer.about">Une landing page B2B SaaS professionnelle, bilingue et optimisée pour la conversion.</p>
+      </div>
+
+      <div class="footer-card reveal">
+        <h4 data-key="footer.linksTitle">Links</h4>
+        <div class="footer-links">
+          <a href="#solution" data-key="footer.linkAbout">About</a>
+          <a href="#cta" data-key="footer.linkContact">Contact</a>
+          <a href="#" data-key="footer.linkPrivacy">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="footer-card reveal">
+        <h4 data-key="footer.socialTitle">Social</h4>
+        <div class="socials" aria-label="Social media">
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6.94 6.5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.5 21V8.83h6.88V21H3.5Zm9.02 0V8.83h6.59v1.66h.09c.92-1.56 2.99-2.03 4.44-2.03 4.75 0 5.62 3.13 5.62 7.2V21h-6.87v-5.33c0-1.27-.03-2.91-1.77-2.91-1.78 0-2.05 1.39-2.05 2.82V21h-6.05Z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5Zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5ZM18 6.2a1.2 1.2 0 1 1-1.2 1.2A1.2 1.2 0 0 1 18 6.2Z"/></svg>
+          </a>
+          <a href="#" aria-label="X">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.9l-5.4-6.3L5.6 22H2.5l8.1-9.3L.7 2h7.1l4.9 5.7L18.9 2Zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container copyright" data-key="footer.copy">© 2026 Coin Carriere. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const translations = {
+      ar: {
+        brandSubtitle: 'منصة توظيف B2B',
+        nav: {
+          problem: 'المشكلة',
+          solution: 'الحل',
+          features: 'الميزات',
+          proof: 'آراء العملاء'
+        },
+        hero: {
+          badge: 'مصمم لفرق الموارد البشرية والشركات',
+          title: 'سهّل عملية التوظيف ديالك',
+          subtitle: 'Coin Carriere كيساعدك تنشر أسرع، وتفلتر بذكاء، وتوظف المرشحين المناسبين بلا ما يضيع وقتك مع الطلبات غير المناسبة.',
+          primaryCta: 'ابدأ الآن',
+          secondaryCta: 'احجز عرضًا توضيحيًا',
+          stat1: 'مطابقة ذكية',
+          stat2: 'فلترة بالذكاء الاصطناعي',
+          stat3: 'توظيف أسرع',
+          mockupTitle: 'لوحة Coin Carriere',
+          mockupPill: 'مباشر',
+          panel1Title: 'المرشحون المؤهلون اليوم',
+          panel1Text: 'تحليل فوري للملفات الأكثر توافقًا مع العرض الوظيفي.',
+          panel2Title: 'استجابة سريعة',
+          panel2Text: 'متوسط الوقت قبل القائمة القصيرة: ساعتان.',
+          candidate1: 'سارة ب.',
+          candidate1Role: 'استقطاب المواهب',
+          candidate2: 'يوسف م.',
+          candidate2Role: 'عمليات الموارد البشرية',
+          panel3Title: 'لوحة تحليلات التوظيف',
+          panel3Text: 'تابع الطلبات، نسب التحويل، والأداء حسب كل منصب في مكان واحد.'
+        },
+        problem: {
+          badge: 'نقاط الألم في التوظيف',
+          title: 'التوظيف يقدر يولي بطيء ومكلف بسرعة',
+          subtitle: 'بين الطلبات غير المناسبة، والمتابعة اليدوية، وغياب الرؤية، كتضيع فرق الموارد البشرية وقتًا ثمينًا.',
+          card1Title: 'عدد كبير من الطلبات غير المناسبة',
+          card1Text: 'كتستقبل طلبات ما كاتناسبش المنصب، ومن بعد كتضطر تفرزهم يدويًا لساعات.',
+          card2Title: 'عملية توظيف تستغرق وقت طويل',
+          card2Text: 'سلسلة الموافقة الطويلة كتبطّأ القرار وكتخلي أفضل المواهب تفلت منك.',
+          card3Title: 'صعوبة إيجاد مرشحين مؤهلين',
+          card3Text: 'بلا فلترة ذكية، كيولي صعب تحدد بسرعة الملفات اللي فعلاً تستاهل الانتباه.'
+        },
+        solution: {
+          badge: 'الحل',
+          title: 'Coin Carriere كيجمع لك كل ما تحتاجه باش توظف أسرع',
+          subtitle: 'تجربة SaaS واضحة، أنيقة، وعملية لنشر، فلترة، مقارنة، وإشراك أفضل المرشحين بنقرات قليلة.',
+          tag: 'مسار توظيف ذكي',
+          visualTitle: 'لوحة قيادة واحدة ورؤية كاملة للقمع',
+          visualText: 'شاهد الوظائف المفتوحة، درجة المطابقة، وقت الاستجابة، والخطوات القادمة في واجهة سلسة.',
+          visualBullet1: 'مطابقة ذكية للمرشحين مع المتطلبات الحقيقية',
+          visualBullet2: 'فلترة بالذكاء الاصطناعي لإزالة الملفات غير المناسبة تلقائيًا',
+          visualBullet3: 'نشر سريع للوظائف عبر واجهة بسيطة وحديثة',
+          visualBullet4: 'تحليلات توظيف لمتابعة الأداء بشكل حي',
+          card1Title: 'Smart candidate matching',
+          card1Text: 'لقَ الملفات الأكثر توافقًا بسرعة عبر منطق مطابقة واضح وفعال.',
+          card2Title: 'AI-powered filtering',
+          card2Text: 'قلص الضجيج فورًا وخلي غير الملفات اللي كتستاهل اهتمامك.',
+          card3Title: 'Easy job posting',
+          card3Text: 'انشر عروضك في ثوانٍ عبر تجربة نظيفة وسهلة.',
+          card4Title: 'Dashboard analytics',
+          card4Text: 'قُد التوظيف باستعمال مؤشرات مفيدة لكل منصب وكل فريق.'
+        },
+        features: {
+          badge: 'الميزات الأساسية',
+          title: 'منصة مصممة للسرعة والوضوح والثقة',
+          subtitle: 'وحدات أساسية بسيطة في الهيكلة لكنها قوية في القيمة المقدمة لفرق الموارد البشرية والشركات.',
+          card1Title: 'نشر مبسط',
+          card1Text: 'أنشئ وانشر عروض العمل في خطوات قليلة، بلا تعقيد زائد.',
+          card2Title: 'إدارة واضحة لمسارات التوظيف',
+          card2Text: 'نظم الطلبات وتتبعها من أول تواصل حتى التوظيف.',
+          card3Title: 'لوحات تحكم مفيدة',
+          card3Text: 'شوف الطلبات، المصادر، وأداء التوظيف بنظرة واحدة.',
+          card4Title: 'ثقة وأمان',
+          card4Text: 'واجهة احترافية تعطي ثقة للمرشحين والفِرق الداخلية.',
+          card5Title: 'رؤية للمرشحين المناسبين',
+          card5Text: 'حدد بسرعة الملفات الأقرب للمنصب لتسريع القرار.',
+          card6Title: 'توظيف موجّه للنتائج',
+          card6Text: 'قلص مدة التوظيف مع تحسين جودة التعيينات.'
+        },
+        how: {
+          badge: 'كيف يعمل',
+          title: 'مسار بسيط مصمم ليحوّل أسرع',
+          subtitle: 'ثلاث خطوات فقط للانتقال من نشر العرض إلى قائمة مختصرة من المرشحين المناسبين بلا friction.',
+          step1Title: 'Post a job',
+          step1Text: 'انشر العرض مع المهارات المطلوبة، مستوى الخبرة، والمعايير الأساسية.',
+          step2Title: 'Get matched candidates',
+          step2Text: 'توصلك الملفات الأكثر صلة بفضل المطابقة الذكية والفلترة بالذكاء الاصطناعي.',
+          step3Title: 'Hire faster',
+          step3Text: 'انتقل من الفرز إلى القرار بسرعة أكبر عبر pipeline واضح ولوحة عملية.'
+        },
+        proof: {
+          badge: 'الدليل الاجتماعي',
+          title: 'فرق الموارد البشرية كيختارونا باش يوظفو براحة أكثر',
+          subtitle: 'آراء ثنائية اللغة، شعارات موثوقة، وإشارات اجتماعية كتطمن الزائر من أول لحظة.',
+          testimonial1Title: 'سهل جدًا في الاعتماد',
+          testimonial1Text: 'Coin Carriere ساعدنا نقصّص الضجيج داخل الطلبات ونربحو الوقت من الأسبوع الأول.',
+          testimonial1Name: 'نادية ب.',
+          testimonial1Role: 'مسؤولة موارد بشرية، Groupe Atlas',
+          testimonial2Title: 'تجربة نظيفة جدًا',
+          testimonial2Text: 'المدراء ديالنا ولى كيلقاو المرشحين المناسبين بسهولة، والمتابعة ولات أوضح بكثير.',
+          testimonial2Name: 'ياسين م.',
+          testimonial2Role: 'Talent Acquisition Lead, NovaCorp',
+          logosBadge: 'الشركات اللي كتستعمل Coin Carriere',
+          copy: 'تم وضع شعارات مرجعية هنا كمساحة مؤقتة للنسخة النهائية من العلامة.'
+        },
+        cta: {
+          badge: 'جاهز للتحويل',
+          title: 'Commencez à recruter plus intelligemment aujourd’hui',
+          subtitle: 'فعّل تجربة توظيف حديثة وموجهة للأداء باش تجذب، تفرز، وتوظف بسرعة أكبر.',
+          primary: 'Commencer',
+          secondary: 'Réserver une démo'
+        },
+        footer: {
+          tagline: 'منصة توظيف ثنائية اللغة',
+          about: 'صفحة هبوط B2B SaaS احترافية، ثنائية اللغة، ومحسنة للتحويل.',
+          linksTitle: 'Links',
+          linkAbout: 'About',
+          linkContact: 'Contact',
+          linkPrivacy: 'Privacy Policy',
+          socialTitle: 'Social',
+          copy: '© 2026 Coin Carriere. All rights reserved.'
+        }
+      },
+      fr: {
+        brandSubtitle: 'Plateforme de recrutement B2B',
+        nav: {
+          problem: 'Le problème',
+          solution: 'La solution',
+          features: 'Fonctionnalités',
+          proof: 'Témoignages'
+        },
+        hero: {
+          badge: 'Conçu pour les équipes RH et les entreprises',
+          title: 'Simplifiez votre processus de recrutement',
+          subtitle: 'Coin Carriere vous aide à publier plus vite, filtrer mieux et recruter les bons profils sans perdre du temps sur les candidatures non pertinentes.',
+          primaryCta: 'Commencer',
+          secondaryCta: 'Réserver une démo',
+          stat1: 'Matching intelligent',
+          stat2: 'Filtrage IA',
+          stat3: 'Recrutement plus rapide',
+          mockupTitle: 'Coin Carriere Dashboard',
+          mockupPill: 'Live',
+          panel1Title: 'Candidats qualifiés aujourd’hui',
+          panel1Text: 'Analyse instantanée des profils les plus compatibles avec votre poste.',
+          panel2Title: 'Réponse rapide',
+          panel2Text: 'Temps moyen avant shortlist : 2 heures.',
+          candidate1: 'Sarah B.',
+          candidate1Role: 'Talent Acquisition',
+          candidate2: 'Youssef M.',
+          candidate2Role: 'HR Operations',
+          panel3Title: 'Tableau de bord analytique',
+          panel3Text: 'Suivez les candidatures, les taux de conversion et les performances par poste en un seul endroit.'
+        },
+        problem: {
+          badge: 'Les pain points RH',
+          title: 'Le recrutement peut vite devenir lent et coûteux',
+          subtitle: 'Entre les candidatures non pertinentes, les allers-retours manuels et le manque de visibilité, les équipes RH perdent un temps précieux.',
+          card1Title: 'Trop de candidatures non pertinentes',
+          card1Text: 'Recevez des candidatures qui ne correspondent pas au poste, puis passez des heures à trier manuellement.',
+          card2Title: 'Processus de recrutement long',
+          card2Text: 'Une chaîne de validation trop longue ralentit la prise de décision et laisse filer les meilleurs talents.',
+          card3Title: 'Difficulté à trouver des candidats qualifiés',
+          card3Text: 'Sans filtrage intelligent, il devient difficile d’identifier rapidement les bons profils au bon moment.'
+        },
+        solution: {
+          badge: 'La solution',
+          title: 'Coin Carriere centralise tout ce dont vous avez besoin pour recruter plus vite',
+          subtitle: 'Une expérience SaaS claire, élégante et performante pour publier, filtrer, comparer et engager les bons candidats en quelques clics.',
+          tag: 'Smart recruitment workflow',
+          visualTitle: 'Un seul tableau de bord, une vue complète du pipeline',
+          visualText: 'Visualisez vos postes ouverts, le score de matching, le temps de réponse et les prochaines actions à effectuer dans une interface fluide.',
+          visualBullet1: 'Matching intelligent des candidats avec vos exigences réelles',
+          visualBullet2: 'Filtrage IA pour éliminer automatiquement les profils hors cible',
+          visualBullet3: 'Publication rapide des offres sur une interface simple et moderne',
+          visualBullet4: 'Analytics de recrutement pour suivre les performances en temps réel',
+          card1Title: 'Smart candidate matching',
+          card1Text: 'Trouvez les profils les plus compatibles grâce à une logique de correspondance claire et rapide.',
+          card2Title: 'AI-powered filtering',
+          card2Text: 'Réduisez immédiatement le bruit et gardez seulement les profils qui méritent votre attention.',
+          card3Title: 'Easy job posting',
+          card3Text: 'Diffusez vos offres en quelques secondes avec une expérience épurée et intuitive.',
+          card4Title: 'Dashboard analytics',
+          card4Text: 'Pilotez vos recrutements avec des indicateurs utiles pour chaque poste et chaque équipe.'
+        },
+        features: {
+          badge: 'Fonctionnalités clés',
+          title: 'Une plateforme pensée pour la rapidité, la clarté et la confiance',
+          subtitle: 'Des modules essentiels pour garder une structure simple tout en offrant une valeur forte aux équipes RH et aux entreprises.',
+          card1Title: 'Publication simplifiée',
+          card1Text: 'Créez et publiez des offres d’emploi en quelques clics, sans complexité inutile.',
+          card2Title: 'Gestion claire des pipelines',
+          card2Text: 'Organisez vos candidatures avec un suivi lisible du premier contact à l’embauche.',
+          card3Title: 'Tableaux de bord utiles',
+          card3Text: 'Voyez les candidatures, les sources et les performances du recrutement en un coup d’œil.',
+          card4Title: 'Confiance et sécurité',
+          card4Text: 'Une interface professionnelle pour inspirer confiance aux candidats et aux équipes internes.',
+          card5Title: 'Visibilité sur les bons candidats',
+          card5Text: 'Identifiez rapidement les profils les plus proches du poste pour accélérer la décision.',
+          card6Title: 'Recrutement orienté résultats',
+          card6Text: 'Réduisez le temps de recrutement tout en améliorant la qualité des embauches.'
+        },
+        how: {
+          badge: 'Comment ça marche',
+          title: 'Un process simple, pensé pour convertir plus vite',
+          subtitle: 'Trois étapes pour passer d’une offre publiée à un shortlist de candidats pertinents sans friction.',
+          step1Title: 'Post a job',
+          step1Text: 'Publiez votre offre avec les compétences recherchées, le niveau d’expérience et les critères prioritaires.',
+          step2Title: 'Get matched candidates',
+          step2Text: 'Recevez les profils les plus pertinents grâce au matching intelligent et au filtrage IA.',
+          step3Title: 'Hire faster',
+          step3Text: 'Passez du tri à la décision plus vite avec un pipeline clair et un dashboard exploitable.'
+        },
+        proof: {
+          badge: 'Social proof',
+          title: 'Des équipes RH nous choisissent pour recruter avec plus de sérénité',
+          subtitle: 'Témoignages bilingues, logos de confiance et preuves sociales pour rassurer immédiatement vos visiteurs.',
+          testimonial1Title: 'Très simple à adopter',
+          testimonial1Text: 'Coin Carriere nous a aidés à réduire le bruit dans les candidatures et à gagner du temps dès la première semaine.',
+          testimonial1Name: 'Nadia B.',
+          testimonial1Role: 'Responsable RH, Groupe Atlas',
+          testimonial2Title: 'Une expérience vraiment propre',
+          testimonial2Text: 'Nos managers trouvent maintenant plus facilement les candidats adaptés et le suivi est bien plus lisible.',
+          testimonial2Name: 'Yassine M.',
+          testimonial2Role: 'Talent Acquisition Lead, NovaCorp',
+          logosBadge: 'Companies using Coin Carriere',
+          copy: 'Des logos de référence placés ici en tant qu’espace réservé pour la version finale de la marque.'
+        },
+        cta: {
+          badge: 'Ready to convert',
+          title: 'ابدأ التوظيف بطريقة أذكى اليوم',
+          subtitle: 'Activez une expérience de recrutement moderne et orientée performance pour attirer, filtrer et embaucher plus rapidement.',
+          primary: 'Commencer',
+          secondary: 'Réserver une démo'
+        },
+        footer: {
+          tagline: 'Bilingual recruitment platform',
+          about: 'Une landing page B2B SaaS professionnelle, bilingue et optimisée pour la conversion.',
+          linksTitle: 'Links',
+          linkAbout: 'About',
+          linkContact: 'Contact',
+          linkPrivacy: 'Privacy Policy',
+          socialTitle: 'Social',
+          copy: '© 2026 Coin Carriere. All rights reserved.'
+        }
+      }
+    };
+
+    const languageButtons = document.querySelectorAll('[data-lang]');
+    const elements = document.querySelectorAll('[data-key]');
+    const revealElements = document.querySelectorAll('.reveal');
+
+    function getValueByPath(obj, path) {
+      return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+    }
+
+    function applyTranslations(lang) {
+      const dict = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.classList.toggle('lang-ar', lang === 'ar');
+      document.body.classList.toggle('lang-fr', lang === 'fr');
+
+      elements.forEach((el) => {
+        const key = el.getAttribute('data-key');
+        const value = getValueByPath(dict, key);
+        if (typeof value === 'string') {
+          el.textContent = value;
+        }
+      });
+
+      languageButtons.forEach((button) => {
+        button.classList.toggle('active', button.dataset.lang === lang);
+      });
+    }
+
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      document.body.classList.add('is-switching');
+      window.setTimeout(() => {
+        applyTranslations(lang);
+        document.body.classList.remove('is-switching');
+      }, 160);
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener('click', () => setLanguage(button.dataset.lang));
+    });
+
+    applyTranslations('ar');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
